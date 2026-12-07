@@ -1,0 +1,16 @@
+amends "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Config.pkl"
+
+steps {
+  ["tidy"] {
+    glob = List("src/**/*.ts", "test/**/*.ts", "*.json", "test/*.json", ".oxlintrc.json", "mise.toml", ".github/workflows/*.yml")
+    check = "tidy check {{files}}"
+    fix = "tidy up {{files}}"
+  }
+  ["oxlint"] {
+    glob = List("src/**/*.ts", "test/**/*.ts")
+    check = "pnpm exec oxlint --type-aware --deny-warnings {{files}}"
+  }
+  ["types"] {
+    check = "pnpm typecheck"
+  }
+}

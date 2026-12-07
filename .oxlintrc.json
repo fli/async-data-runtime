@@ -1,0 +1,118 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "react",
+    "react-hooks",
+    "oxc",
+    "unicorn",
+    "import",
+    "promise",
+    "node"
+  ],
+  "env": {
+    "browser": true,
+    "builtin": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "pedantic": "error",
+    "perf": "error",
+    "nursery": "error"
+  },
+  "rules": {
+    "curly": "error",
+    "eqeqeq": "error",
+    "no-implicit-coercion": "error",
+    "no-throw-literal": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-unnecessary-condition": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/prefer-nullish-coalescing": "error",
+    "typescript/strict-boolean-expressions": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "typescript/use-unknown-in-catch-callback-variable": "error",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "max-lines": [
+      "error",
+      {
+        "max": 550,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "max-lines-per-function": [
+      "error",
+      {
+        "max": 90,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "max-classes-per-file": ["error", 2],
+    "typescript/prefer-readonly-parameter-types": [
+      "error",
+      {
+        "ignoreInferredTypes": true,
+        "treatMethodsAsReadonly": true,
+        "allow": [
+          {
+            "from": "file",
+            "name": [
+              "Runtime",
+              "Entry",
+              "ScopeUnavailableError",
+              "ViewOwner",
+              "Scope"
+            ]
+          },
+          {
+            "from": "lib",
+            "name": ["AbortSignal", "Promise", "Set", "Error"]
+          },
+          {
+            "from": "package",
+            "package": "@types/react",
+            "name": ["ReactNode", "ComponentType"]
+          }
+        ]
+      }
+    ],
+    "typescript/prefer-readonly": "error",
+    "promise/always-return": [
+      "error",
+      {
+        "ignoreLastCallback": true
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["test/**/*.ts"],
+      "env": {
+        "node": true
+      },
+      "rules": {
+        "require-await": "off",
+        "typescript/require-await": "off"
+      }
+    }
+  ],
+  "options": {
+    "typeAware": true,
+    "reportUnusedDisableDirectives": "error"
+  }
+}

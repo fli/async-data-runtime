@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "isolatedDeclarations": false,
+    "paths": {
+      "async-data-runtime": ["../src/index.ts"],
+      "async-data-runtime/react": ["../src/react.ts"],
+      "async-data-runtime/next": ["../src/next.ts"]
+    }
+  },
+  "include": ["*.ts"]
+}

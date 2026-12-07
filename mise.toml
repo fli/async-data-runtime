@@ -1,0 +1,8 @@
+[tools]
+node = "26.13.0"
+pnpm = "12.20.0"
+hk = "2.11.1"
+"github:lukeed/tidy" = "2.0.0"
+
+[tasks.check]
+run = "pnpm check"

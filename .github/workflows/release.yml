@@ -1,0 +1,60 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: npm-package
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "26.13.0"
+          package-manager-cache: false
+      - name: Publish verified tarball
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          archive="async-data-runtime-$version.tgz"
+          test "$(tar -xOzf "$archive" package/package.json | jq -r .version)" = "$version"
+          integrity="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+          url="https://registry.npmjs.org/async-data-runtime/$version"
+          status=$(curl --silent --show-error -o "$RUNNER_TEMP/npm-version.json" -w '%{http_code}' "$url")
+          case "$status" in
+            200) test "$(jq -r .dist.integrity "$RUNNER_TEMP/npm-version.json")" = "$integrity" ;;
+            404) npm publish "./$archive" --ignore-scripts --access public --provenance ;;
+            *) exit 1 ;;
+          esac
+          test "$(npm view "async-data-runtime@$version" dist.integrity)" = "$integrity"
+  github-release:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: npm-package
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes ./*.tgz
+          fi
