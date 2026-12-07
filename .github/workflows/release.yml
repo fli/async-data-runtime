@@ -43,7 +43,9 @@ jobs:
             404) npm publish "./$archive" --ignore-scripts --access public --provenance ;;
             *) exit 1 ;;
           esac
-          test "$(npm view "async-data-views@$version" dist.integrity)" = "$integrity"
+          curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 10 \
+            --max-time 15 --retry-max-time 300 -o "$RUNNER_TEMP/npm-version.json" "$url"
+          test "$(jq -r .dist.integrity "$RUNNER_TEMP/npm-version.json")" = "$integrity"
   github-release:
     needs: publish
     runs-on: ubuntu-latest
