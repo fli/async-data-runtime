@@ -7,7 +7,7 @@ import {
   type CommandHandler,
   type Execution,
   type Reply,
-} from "async-data-runtime";
+} from "async-data-views";
 import { number, record, required, string, tick } from "./fixtures.ts";
 
 interface Move {

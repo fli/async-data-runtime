@@ -9,8 +9,8 @@ import {
   ScopeUnavailableError,
   type Scope,
   type ObservationState,
-} from "async-data-runtime";
-import { readForClient } from "async-data-runtime/next";
+} from "async-data-views";
+import { readForClient } from "async-data-views/next";
 import {
   compare,
   json,

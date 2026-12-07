@@ -11,8 +11,8 @@ JSON
 pnpm add "$archive"
 node --input-type=module <<'JS'
 import assert from "node:assert/strict";
-import { bind, resource, createScope } from "async-data-runtime";
-import { readForClient } from "async-data-runtime/next";
+import { bind, resource, createScope } from "async-data-views";
+import { readForClient } from "async-data-views/next";
 assert.throws(() => import.meta.resolve("react"), {code: "ERR_MODULE_NOT_FOUND"});
 const text = {parse: value => String(value)};
 const item = resource({id: "status", input: text, output: text});
@@ -24,11 +24,11 @@ assert.equal((await readForClient(scope, item("ready"))).observations[0].value, 
 scope.dispose();
 JS
 pnpm add --prefer-offline "react@$react_version" "@types/react@$react_types"
-node --input-type=module -e 'import {useView} from "async-data-runtime/react"; import assert from "node:assert/strict"; assert.equal(typeof useView, "function")'
+node --input-type=module -e 'import {useView} from "async-data-views/react"; import assert from "node:assert/strict"; assert.equal(typeof useView, "function")'
 cat > consumer.ts <<'TS'
-import { bind, createScope, resource } from "async-data-runtime";
-import { useView } from "async-data-runtime/react";
-import { readForClient } from "async-data-runtime/next";
+import { bind, createScope, resource } from "async-data-views";
+import { useView } from "async-data-views/react";
+import { readForClient } from "async-data-views/next";
 const input = {parse(value: unknown) { if (typeof value !== "string") throw new TypeError(); return value; }};
 const read = resource({id:"value", input, output:input});
 const scope = createScope({authority:"consumer", bindings:[bind(read, value => value)]});

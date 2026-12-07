@@ -5,7 +5,7 @@ import type {
   ResourceRef,
   Observation,
   SourceEvent,
-} from "async-data-runtime";
+} from "async-data-views";
 
 export const number: Parser<number> = {
   parse(value) {

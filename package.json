@@ -1,5 +1,5 @@
 {
-  "name": "async-data-runtime",
+  "name": "async-data-views",
   "version": "0.1.0",
   "type": "module",
   "sideEffects": false,
@@ -50,10 +50,10 @@
     "react-dom": "19.3.1",
     "tsrs": "7.1.0-beta.tsrs9"
   },
-  "description": "Resources, operations, and views for asynchronous data.",
+  "description": "Keep the current view usable while new data loads, and track whether a write was saved, rejected, or still needs confirmation.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fli/async-data-runtime.git"
+    "url": "git+https://github.com/fli/async-data-views.git"
   },
   "publishConfig": {
     "access": "public",

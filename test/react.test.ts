@@ -19,15 +19,15 @@ import {
   createScope,
   type Scope,
   type Transfer,
-} from "async-data-runtime";
+} from "async-data-views";
 import {
   useView,
   ViewBoundary,
   type WindowView,
   type View,
   type Publication,
-} from "async-data-runtime/react";
-import { readForClient } from "async-data-runtime/next";
+} from "async-data-views/react";
+import { readForClient } from "async-data-views/next";
 import {
   compare,
   number,

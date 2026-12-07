@@ -1,7 +1,7 @@
 name: Release
 on:
   push:
-    tags: ["v*"]
+    tags: ["v*", "async-data-views@*"]
 
 permissions:
   contents: read
@@ -31,18 +31,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          version="${GITHUB_REF_NAME#v}"
-          archive="async-data-runtime-$version.tgz"
+          version="${GITHUB_REF_NAME#async-data-views@}"
+          version="${version#v}"
+          archive="async-data-views-$version.tgz"
           test "$(tar -xOzf "$archive" package/package.json | jq -r .version)" = "$version"
           integrity="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
-          url="https://registry.npmjs.org/async-data-runtime/$version"
+          url="https://registry.npmjs.org/async-data-views/$version"
           status=$(curl --silent --show-error -o "$RUNNER_TEMP/npm-version.json" -w '%{http_code}' "$url")
           case "$status" in
             200) test "$(jq -r .dist.integrity "$RUNNER_TEMP/npm-version.json")" = "$integrity" ;;
             404) npm publish "./$archive" --ignore-scripts --access public --provenance ;;
             *) exit 1 ;;
           esac
-          test "$(npm view "async-data-runtime@$version" dist.integrity)" = "$integrity"
+          test "$(npm view "async-data-views@$version" dist.integrity)" = "$integrity"
   github-release:
     needs: publish
     runs-on: ubuntu-latest
