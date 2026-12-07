@@ -1,6 +1,8 @@
 set -euo pipefail
 archive="$(realpath "$1")"
 compiler="$(pwd)/node_modules/.bin/tsrs"
+react_version=$(node -p "require('./package.json').devDependencies.react")
+react_types=$(node -p "require('./package.json').devDependencies['@types/react']")
 consumer="$(mktemp -d)"
 cd "$consumer"
 cat > package.json <<'JSON'
@@ -21,7 +23,7 @@ const scope = createScope({authority:"release", bindings: [bind(item, {
 assert.equal((await readForClient(scope, item("ready"))).observations[0].value, "ready");
 scope.dispose();
 JS
-pnpm add --offline react@19.3.1 @types/react@19.3.3
+pnpm add --prefer-offline "react@$react_version" "@types/react@$react_types"
 node --input-type=module -e 'import {useView} from "async-data-runtime/react"; import assert from "node:assert/strict"; assert.equal(typeof useView, "function")'
 cat > consumer.ts <<'TS'
 import { bind, createScope, resource } from "async-data-runtime";
